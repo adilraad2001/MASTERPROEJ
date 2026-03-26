@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Core palette — deep navy cybersecurity theme ── */
+  --bg-base: #0a0e1a;
+  --bg-surface: #111827;
+  --bg-elevated: #1a2332;
+  --bg-hover: #1e293b;
+  --bg-active: #253144;
+
+  /* ── Text ── */
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* ── Borders ── */
+  --border-default: #1e293b;
+  --border-subtle: #162032;
+  --border-glow: rgba(34, 211, 238, 0.15);
+
+  /* ── Severity colors ── */
+  --severity-critical: #ef4444;
+  --severity-critical-bg: rgba(239, 68, 68, 0.12);
+  --severity-high: #f97316;
+  --severity-high-bg: rgba(249, 115, 22, 0.12);
+  --severity-medium: #eab308;
+  --severity-medium-bg: rgba(234, 179, 8, 0.12);
+  --severity-low: #3b82f6;
+  --severity-low-bg: rgba(59, 130, 246, 0.12);
+  --severity-none: #64748b;
+  --severity-none-bg: rgba(100, 116, 139, 0.12);
+
+  /* ── Status colors ── */
+  --status-new: #22d3ee;
+  --status-reviewing: #a78bfa;
+  --status-mitigated: #34d399;
+  --status-accepted: #60a5fa;
+  --status-false-positive: #94a3b8;
+
+  /* ── Accent ── */
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.15);
+  --accent-emerald: #34d399;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Utility classes ── */
+.bg-bg-base { background-color: var(--bg-base); }
+.bg-bg-surface { background-color: var(--bg-surface); }
+.bg-bg-elevated { background-color: var(--bg-elevated); }
+.bg-bg-hover { background-color: var(--bg-hover); }
+.bg-bg-active { background-color: var(--bg-active); }
+
+.text-text-primary { color: var(--text-primary); }
+.text-text-secondary { color: var(--text-secondary); }
+.text-text-muted { color: var(--text-muted); }
+
+.border-border-default { border-color: var(--border-default); }
+.border-border-subtle { border-color: var(--border-subtle); }
+
+.text-accent { color: var(--accent-cyan); }
+
+/* ── Severity badge styles ── */
+.severity-critical {
+  color: var(--severity-critical);
+  background: var(--severity-critical-bg);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.severity-high {
+  color: var(--severity-high);
+  background: var(--severity-high-bg);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+.severity-medium {
+  color: var(--severity-medium);
+  background: var(--severity-medium-bg);
+  border: 1px solid rgba(234, 179, 8, 0.25);
+}
+.severity-low {
+  color: var(--severity-low);
+  background: var(--severity-low-bg);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+.severity-none {
+  color: var(--severity-none);
+  background: var(--severity-none-bg);
+  border: 1px solid rgba(100, 116, 139, 0.25);
+}
+
+/* ── Status pills ── */
+.status-new { color: var(--status-new); background: rgba(34, 211, 238, 0.12); }
+.status-reviewing { color: var(--status-reviewing); background: rgba(167, 139, 250, 0.12); }
+.status-mitigated { color: var(--status-mitigated); background: rgba(52, 211, 153, 0.12); }
+.status-accepted { color: var(--status-accepted); background: rgba(96, 165, 250, 0.12); }
+.status-false_positive { color: var(--status-false-positive); background: rgba(148, 163, 184, 0.12); }
+
+/* ── Stat card glow effects ── */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+}
+.stat-card.critical::before { background: linear-gradient(90deg, var(--severity-critical), transparent); }
+.stat-card.high::before { background: linear-gradient(90deg, var(--severity-high), transparent); }
+.stat-card.medium::before { background: linear-gradient(90deg, var(--severity-medium), transparent); }
+.stat-card.total::before { background: linear-gradient(90deg, var(--accent-cyan), transparent); }
+.stat-card.new::before { background: linear-gradient(90deg, var(--accent-emerald), transparent); }
+
+/* ── Animations ── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* ── Vuln row highlight ── */
+.vuln-row {
+  transition: background-color 0.15s ease;
+}
+.vuln-row:hover {
+  background-color: var(--bg-hover);
+}
+.vuln-row.selected {
+  background-color: var(--bg-active);
+  border-left: 2px solid var(--accent-cyan);
+}
+.vuln-row.unread {
+  border-left: 2px solid var(--accent-cyan);
+}
+
+/* ── Mono font for CVE IDs ── */
+.font-mono {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
